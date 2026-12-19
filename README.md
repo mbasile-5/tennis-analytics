@@ -33,6 +33,10 @@ The research focuses on three main challenges:
 
 This project is an experimental research prototype. Further development is needed to improve ball tracking, court reconstruction, and bounce localization before reliable automated line calling can be achieved.
 
-## Acknowledgments
+## Acknowledgments and Original Contributions
 
-This research builds upon the existing [tennis-analysis-with-cv](https://github.com/anushacodes/tennis-analysis-with-cv) project and utilizes TrackNet and YOLO for computer vision tasks.
+This research builds upon the existing [tennis-analysis-with-cv](https://github.com/anushacodes/tennis-analysis-with-cv) repository, which served as a starting point for initial ball tracking and court detection.
+
+The subsequent research, including automated bounce detection, preliminary line calling, custom dataset development, YOLO pose model training, moving-camera court reconstruction, and court geometry refinement, was conducted independently by Marco Basile at the University of Notre Dame during Fall 2026.
+
+The original repository's commit history has been preserved to maintain attribution to its original contributors.
