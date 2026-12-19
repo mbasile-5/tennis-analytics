@@ -1,104 +1,38 @@
-# 🎾 Tennis Analysis with Computer Vision
+# Tennis Analytics Research
 
-This project implements a single-camera tennis analysis pipeline that detects and tracks **court lines, players, and the tennis ball** from match videos. The goal is to provide a lightweight, accessible alternative to expensive multi-camera systems while maintaining strong accuracy and visual consistency.
+Undergraduate computer vision research conducted at the University of Notre Dame during Fall 2026.
 
-The system combines **YOLO-based detection**, **TrackNet ball tracking**, and **geometric court reconstruction** to produce annotated videos with real-time overlays.
+## Project Overview
 
----
+This project explores the feasibility of automated tennis line calling using footage from a moving, courtside camera, with the long-term goal of assisting referees through wearable camera technology such as Meta glasses.
 
+The research focuses on three main challenges:
 
-## Key Features
+- Tennis ball tracking
+- Automated bounce detection
+- Court geometry reconstruction
 
-* **Court line detection & reconstruction**
+## Research Contributions
 
-  * YOLO keypoint detection for 14 tennis court landmarks
-  * Homography estimation for consistent court mapping
-    
-* **Player detection & tracking**
+- Ball trajectory extraction and automated bounce detection.
+- Preliminary IN/OUT classification using homography transformations.
+- Manual and automatic court reconstruction from moving-camera footage.
+- Development of a custom dataset containing 62 annotated images and 16 court landmark types.
+- Training of a custom YOLO pose estimation model for court landmark detection.
+- Exploration of court geometry refinement, temporal tracking, and alternative ball tracking methods.
 
-  * YOLO-based player detection
-  * Stable player ID assignment across frames
-    
-* **Ball tracking**
+## Repository Structure
 
-  * TrackNet heatmap-based ball localization
-  * Temporal smoothing and outlier filtering
-    
-* **End-to-end video inference**
+- `court/` — Computer vision and research scripts.
+- `dataset/` — Tennis footage, annotated landmarks, and model training data.
+- `output-videos/` — Experimental results and video demonstrations.
+- `runs/` — Custom model weights and training results.
+- `weights/` — Pretrained model weights.
 
-  * Single input video → fully annotated output video
-  * Optional trajectory extrapolation for missed detections
+## Current Status
 
----
+This project is an experimental research prototype. Further development is needed to improve ball tracking, court reconstruction, and bounce localization before reliable automated line calling can be achieved.
 
+## Acknowledgments
 
-## Models Used
-
-* **YOLO (Ultralytics)**
-
-  * Court keypoints
-  * Players
-  * ball detection for validation
-    
-* **TrackNet**
-
-  * High-speed tennis ball tracking via heatmap regression
-
----
-
-
-## Project Structure
-
-```text
-.
-├── court/
-│   ├── court_reference.py          # court geometry & homography
-│   └── final_inference.py          # end-to-end inference pipeline
-├── player_reference.py             # player tracking logic
-├── tracknet_model.py               # tracknet architecture
-├── train_yolo.py                   # yolo training script
-├── yolo_and_tracknet_inference.py  # combined inference & visualization
-├── weights/                        # trained model weights
-├── dataset/                        # videos & annotations
-└── output/                         # generated output videos
-```
-
----
-
-## Environment Setup
-
-```bash
-conda create -n tennis-env python=3.10 -y
-conda activate tennis-env
-pip install -r requirements.txt
-```
-
----
-
-## Running Inference
-
-```bash
-python court/final_inference.py \
-  --video_path dataset/videos/8.mp4 \
-  --tracknet_model weights/tracknet.pt \
-  --yolo_model weights/best.pt \
-  --output_path output/output8.mp4 \
-  --ball_smoothing 0.5 \
-  --trace_length 7
-```
-
----
-
-## Performance Highlights
-
-* YOLO court keypoint detection achieves **~0.98 mAP@50**
-* Stable court reconstruction even under partial occlusions
-* Robust ball tracking during high-speed rallies
-
----
-
-## Notes
-
-This project was developed as part of **CS673 – Computer Vision** and is designed to be **modular, extensible, and reproducible**. Each component (court detection, player tracking, ball tracking) can be independently improved or replaced without affecting the overall pipeline.
-
-
+This research builds upon the existing [tennis-analysis-with-cv](https://github.com/anushacodes/tennis-analysis-with-cv) project and utilizes TrackNet and YOLO for computer vision tasks.
