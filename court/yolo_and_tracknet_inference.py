@@ -5,6 +5,7 @@ from tqdm import tqdm
 import argparse
 from itertools import groupby
 from scipy.spatial import distance
+import csv
 
 from ultralytics import YOLO
 
@@ -271,6 +272,13 @@ def run_inference(video_path, tracknet_model_path, yolo_model_path, output_path,
         for start, end in segments:
             sub = interpolation(ball_track[start:end])
             ball_track[start:end] = sub
+    #CSV SAVING
+    with open("output-videos/ball_coordinates.csv", "w", newline="") as f:
+    	writer = csv.writer(f)
+    	writer.writerow(["frame", "ball_x", "ball_y"])
+
+    for frame_num, (x, y) in enumerate(ball_track):
+        writer.writerow([frame_num, x, y])
 
     # Ball position smoother (for display coordinates)
     ball_smoother_x = ExponentialSmoother(alpha=ball_smoothing)

@@ -1,0 +1,26 @@
+path: /Users/marcobasile/Documents/TennisResearch/tennis-analysis-with-cv/dataset/court_pose
+train: images/train
+val: images/val
+kpt_shape:
+- 16
+- 3
+names:
+  0: tennis_court
+kpt_names:
+  0:
+  - far_left_doubles_baseline
+  - far_left_singles_baseline
+  - far_center_baseline
+  - far_right_singles_baseline
+  - far_right_doubles_baseline
+  - far_left_singles_service
+  - far_center_service
+  - far_right_singles_service
+  - near_left_singles_service
+  - near_center_service
+  - near_right_singles_service
+  - near_left_doubles_baseline
+  - near_left_singles_baseline
+  - near_center_baseline
+  - near_right_singles_baseline
+  - near_right_doubles_baseline
